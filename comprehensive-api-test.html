@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>KinderBrain Development - Comprehensive API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        .success { color: green; }
+        .error { color: red; }
+        .warning { color: orange; }
+    </style>
+</head>
+<body>
+    <h1>🔧 API Connectivity Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Backend Server Status</h2>
+        <button onclick="testHealth()">Test Backend Health</button>
+        <div id="health-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Subscriptions Routes</h2>
+        <button onclick="testGuestCheckout()">Test Guest Checkout</button>
+        <button onclick="testAuthCheckout()">Test Auth Checkout</button>
+        <div id="subscriptions-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Network Diagnostics</h2>
+        <button onclick="testCORS()">Test CORS</button>
+        <button onclick="testAllEndpoints()">Test All Endpoints</button>
+        <div id="diagnostics-result"></div>
+    </div>
+
+    <script>
+    function logResult(elementId, message, type = 'info') {
+        const element = document.getElementById(elementId);
+        const timestamp = new Date().toLocaleTimeString();
+        const colorClass = type === 'error' ? 'error' : type === 'success' ? 'success' : 'info';
+        element.innerHTML += `<div class="${colorClass}">[${timestamp}] ${message}</div>`;
+    }
+
+    async testHealth() {
+        try {
+            logResult('health-result', 'Testing backend health endpoint...');
+            const response = await fetch('http://localhost:3001/api/health');
+            const data = await response.json();
+            logResult('health-result', `✅ BACKEND RUNNING: ${response.status} - ${JSON.stringify(data)}`, 'success');
+        } catch (error) {
+            logResult('health-result', `❌ BACKEND OFFLINE: ${error.message}`, 'error');
+        }
+    }
+
+    async testGuestCheckout() {
+        try {
+            logResult('subscriptions-result', 'Testing guest checkout endpoint...');
+            const response = await fetch('http://localhost:3001/api/subscriptions/guest-checkout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ plan: 'parent' })
+            });
+            
+            if (!response.ok) {
+                const errorText = await response.text();
+                logResult('subscriptions-result', `❌ GUEST CHECKOUT FAILED: ${response.status} - ${errorText}`, 'error');
+                return;
+            }
+            
+            const data = await response.json();
+            logResult('subscriptions-result', `✅ GUEST CHECKOUT WORKING: ${JSON.stringify(data)}`, 'success');
+        } catch (error) {
+            logResult('subscriptions-result', `❌ GUEST CHECKOUT ERROR: ${error.message}`, 'error');
+        }
+    }
+
+    async testAuthCheckout() {
+        try {
+            logResult('subscriptions-result', 'Testing auth checkout endpoint...');
+            const response = await fetch('http://localhost:3001/api/subscriptions/create-checkout-session', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ plan: 'parent' })
+            });
+            
+            const result = await response.text();
+            logResult('subscriptions-result', `AUTH CHECKOUT: ${response.status} - ${result}`, 
+                     response.ok ? 'success' : 'warning');
+        } catch (error) {
+            logResult('subscriptions-result', `AUTH CHECKOUT: ${error.message}`, 'warning');
+        }
+    }
+
+    async testCORS() {
+        try {
+            logResult('diagnostics-result', 'Testing CORS...');
+            const response = await fetch('http://localhost:3001/api/health', { 
+                method: 'OPTIONS' 
+            });
+            logResult('diagnostics-result', `CORS: ${response.status}`, 'success');
+        } catch (error) {
+            logResult('diagnostics-result', `CORS TEST FAILED: ${error.message}`, 'error');
+        }
+    }
+
+    async testAllEndpoints() {
+        const endpoints = [
+            '/api/health',
+            '/api/subscriptions/guest-checkout',
+            '/api/subscriptions/create-checkout-session'
+        ];
+
+        for (const endpoint of endpoints) {
+            try {
+                const response = await fetch(`http://localhost:3001${endpoint}`, {
+                    method: endpoint.includes('checkout') ? 'POST' : 'GET',
+                    headers: endpoint.includes('checkout') ? { 'Content-Type': 'application/json' } : {},
+                    body: endpoint.includes('checkout') ? JSON.stringify({ plan: 'parent' }) : undefined
+                });
+                logResult('diagnostics-result', `${endpoint}: ${response.status}`, 
+                         response.ok ? 'success' : 'error');
+            } catch (error) {
+                logResult('diagnostics-result', `${endpoint}: ${error.message}`, 'error');
+            }
+        }
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+﻿// Update the guest checkout success_url in server/routes/subscriptions.ts
+// Find this line in the guest-checkout endpoint:
+success_url: `${process.env.FRONTEND_URL}/success?session_id={CHECKOUT_SESSION_ID}&customer_email=${encodeURIComponent(customerEmail)}&plan=${plan}`,
+
+// Change it to:
+success_url: `${process.env.FRONTEND_URL}/paid-dashboard?payment_success=true&session_id={CHECKOUT_SESSION_ID}`,

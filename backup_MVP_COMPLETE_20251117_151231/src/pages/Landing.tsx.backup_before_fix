@@ -1,0 +1,300 @@
+﻿import React, { useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import GetStartedModal from '../components/GetStartedModal';
+
+const Landing: React.FC = () => {
+  const [showGetStartedModal, setShowGetStartedModal] = useState(false);
+  const [initialPlan, setInitialPlan] = useState<'free' | 'parent' | 'teacher' | 'ai-pro'>('free');
+  const navigate = useNavigate();
+  const plansSectionRef = useRef<HTMLDivElement>(null);
+
+  const openGetStartedModal = (plan: 'free' | 'parent' | 'teacher' | 'ai-pro') => {
+    setInitialPlan(plan);
+    setShowGetStartedModal(true);
+  };
+
+  const scrollToPlans = () => {
+    plansSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handlePricingBoxClick = (plan: 'free' | 'parent' | 'teacher' | 'ai-pro') => {
+    if (plan === 'free') {
+      openGetStartedModal('free');
+    } else {
+      openGetStartedModal(plan);
+    }
+  };
+
+  return (
+    <div className="fun-body">
+      {/* Floating Navigation Tabs */}
+      <nav className="floating-tabs">
+        <ul>
+          <li><a className="tab-button" href="/" data-discover="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-house tab-icon" aria-hidden="true">
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+              <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg> Home</a></li>
+          <li><a className="tab-button" href="/activities" data-discover="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-brain tab-icon" aria-hidden="true">
+              <path d="M12 18V5"></path>
+              <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"></path>
+              <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"></path>
+              <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"></path>
+              <path d="M18 18a4 4 0 0 0 2-7.464"></path>
+              <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"></path>
+              <path d="M6 18a4 4 0 0 1-2-7.464"></path>
+              <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"></path>
+            </svg> Activities</a></li>
+          <li><a href="#programs" className="tab-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-graduation-cap tab-icon" aria-hidden="true">
+              <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
+              <path d="M22 10v6"></path>
+              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+            </svg> Program</a></li>
+          <li><a className="tab-button" href="/resources" data-discover="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-book-open tab-icon" aria-hidden="true">
+              <path d="M12 7v14"></path>
+              <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+            </svg> Resources</a></li>
+          <li><a href="#subscribe" className="tab-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-megaphone tab-icon" aria-hidden="true">
+              <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path>
+              <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"></path>
+              <path d="M8 6v8"></path>
+            </svg> Subscribe</a></li>
+        </ul>
+      </nav>
+
+      {/* Fun Header with Logo */}
+      <header className="fun-header">
+        <div className="header-content">
+          <img src="/Logo1.png" alt="Kinder Brain Development" className="header-logo" />
+          <div className="header-text">
+            <h1 className="fun-title">Kinder Brain Development</h1>
+            <p className="header-subtitle">Where Learning Meets Play - Unlock Your Child's Cognitive Potential!</p>
+          </div>
+        </div>
+      </header>
+
+      {/* Welcome Box */}
+      <div className="content-box welcome-box">
+        <h2>Welcome to Cognitive Adventures!</h2>
+        <p>Discover a world of fun and easy-peasy learning. We complement your homeschool resources to unlock Cognitive Magic in young minds!</p>
+      </div>
+
+      {/* Fun Floating Elements */}
+      <div className="fun-elements">
+        <div className="fun-element">✨</div>
+        <div className="fun-element">❤️</div>
+        <div className="fun-element">✏️</div>
+        <div className="fun-element">📚</div>
+        <div className="fun-element">🍎</div>
+        <div className="fun-element">⚽</div>
+      </div>
+
+      {/* Intro Video Section */}
+      <section className="content-box video-section">
+        <h2>See the Magic in Action! 🎬</h2>
+        <div className="video-container">
+          <video 
+            controls 
+            poster="/brain-logo.png"
+            className="intro-video"
+          >
+            <source src="/intro_video_done.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div className="video-overlay">
+            <h3>Watch Our Program Transform Learning</h3>
+            <p>See how our brain games make cognitive development fun and engaging!</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Our Program */}
+      <div className="content-box info-box">
+        <h2>Why Choose Our Program?</h2>
+        <p>Our program is tailored for homeschooling parents and teachers, making it easy to integrate engaging activities that foster young minds in a structured yet joyful environment.</p>
+      </div>
+
+      {/* Cognitive Skills Grid - Preserved from Original */}
+      <section id="programs" className="programs-section">
+        <h2 className="programs-title">
+          <a href="/printables/program-overview.html" target="_blank" rel="noopener noreferrer" style="color: rgb(74, 122, 45); text-decoration: none;">
+            Comprehensive Cognitive Development Plan
+          </a>
+        </h2>
+        <div className="cognitive-skills-grid">
+          <div className="skill-card">
+            <div className="skill-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-brain icon" aria-hidden="true">
+                <path d="M12 18V5"></path><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"></path><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"></path><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"></path><path d="M18 18a4 4 0 0 0 2-7.464"></path><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"></path><path d="M6 18a4 4 0 0 1-2-7.464"></path><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"></path>
+              </svg>
+            </div>
+            <h3>Executive Function</h3>
+          </div>
+          <div className="skill-card">
+            <div className="skill-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-book-open icon" aria-hidden="true">
+                <path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+              </svg>
+            </div>
+            <h3>Language & Listening</h3>
+          </div>
+          <div className="skill-card">
+            <div className="skill-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-trophy icon" aria-hidden="true">
+                <path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"></path><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"></path><path d="M18 9h1.5a1 1 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6 9H4.5a1 1 0 0 1 0-5H6"></path>
+              </svg>
+            </div>
+            <h3>Early Math</h3>
+          </div>
+          <div className="skill-card">
+            <div className="skill-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-eye icon" aria-hidden="true">
+                <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <h3>Visual-Spatial</h3>
+          </div>
+          <div className="skill-card">
+            <div className="skill-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-hand icon" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+              </svg>
+            </div>
+            <h3>Fine Motor</h3>
+          </div>
+          <div className="skill-card">
+            <div className="skill-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-users icon" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <h3>Social-Emotional</h3>
+          </div>
+        </div>
+      </section>
+
+      {/* Personal Statement - Preserved */}
+      <div className="content-box personal-statement">
+        <h2>From the Founder</h2>
+        <p>"As a passionate educator and parent, I've seen the spark in children's eyes when learning feels like play. Our Kinder Brain Development Program is my dream to blend structured cognitive development with whimsical fun, helping kids build memory, attention, and problem-solving skills while laughing along the way. Join us on this magical journey!"</p>
+        <p className="founder-signature">- Inmet Brunet, Founder</p>
+      </div>
+
+      {/* Pricing Section - Clean 4-Card Layout */}
+      <section id="subscribe" className="content-box pricing-section" ref={plansSectionRef}>
+        <h2>Simple & Affordable Plans</h2>
+        <p>Choose the perfect plan for your learning adventure! All plans include access to our magical brain games.</p>
+        
+        <div className="pricing-grid">
+          {/* Free Plan */}
+          <div className="pricing-card free-plan" onClick={() => handlePricingBoxClick('free')}>
+            <h3>🎈 Free Trial</h3>
+            <div className="price">$0<span>/month</span></div>
+            <div className="plan-features">
+              <ul>
+                <li>✓ Sample Brain Games</li>
+                <li>✓ Basic Activities</li>
+                <li>✓ Limited Access</li>
+                <li>✓ Fun Learning Experience</li>
+              </ul>
+            </div>
+            <button onClick={() => openGetStartedModal('free')} className="btn btn-free">
+              Start Free
+            </button>
+          </div>
+
+          {/* Parent Plan */}
+          <div className="pricing-card popular" onClick={() => handlePricingBoxClick('parent')}>
+            <div className="popular-badge">MOST POPULAR</div>
+            <h3>🚗 Parent Plan</h3>
+            <div className="price">$7.99<span>/month</span></div>
+            <div className="plan-features">
+              <ul>
+                <li>✓ 50+ Cognitive Games</li>
+                <li>✓ Full Printable Library</li>
+                <li>✓ Progress Analytics</li>
+                <li>✓ Up to 4 Children</li>
+                <li>✓ Email Support</li>
+              </ul>
+            </div>
+            <button onClick={() => openGetStartedModal('parent')} className="btn btn-primary">
+              Subscribe Now
+            </button>
+          </div>
+
+          {/* Teacher Plan */}
+          <div className="pricing-card teacher-plan" onClick={() => handlePricingBoxClick('teacher')}>
+            <h3>🏫 Teacher Plan</h3>
+            <div className="price">$14.99<span>/month</span></div>
+            <div className="plan-features">
+              <ul>
+                <li>✓ Everything in Parent Plan</li>
+                <li>✓ Classroom Management</li>
+                <li>✓ Student Progress Tracking</li>
+                <li>✓ Up to 30 Students</li>
+                <li>✓ Lesson Planning Tools</li>
+              </ul>
+            </div>
+            <button onClick={() => openGetStartedModal('teacher')} className="btn btn-teacher">
+              Get Started
+            </button>
+          </div>
+
+          {/* AI Pro Add-on */}
+          <div className="pricing-card add-on-card" onClick={() => handlePricingBoxClick('ai-pro')}>
+            <div className="add-on-badge">ADD-ON</div>
+            <h3>🧠 Cognitive AI Pro</h3>
+            <div className="price">$19.99<span>/month</span></div>
+            <div className="plan-features">
+              <ul>
+                <li>✓ Personalized Learning Paths</li>
+                <li>✓ Advanced Analytics</li>
+                <li>✓ AI Difficulty Adjustment</li>
+                <li>✓ Custom Teaching Styles</li>
+                <li>✓ Priority Feature Access</li>
+              </ul>
+            </div>
+            <button onClick={() => openGetStartedModal('ai-pro')} className="btn btn-secondary">
+              Add AI Features
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Resources Section */}
+      <section id="resources" className="content-box resources-section">
+        <h2>Fun Resources</h2>
+        <p>Download printable worksheets, watch tutorial videos, and join our community forum for tips and sharing ideas. Everything is designed to be kid-friendly and parent-approved!</p>
+      </section>
+
+      {/* Footer - Preserved */}
+      <footer className="fun-footer">
+        <div className="footer-content">
+          <h3>Let's Make Learning Magical!</h3>
+          <div className="social-links">
+            <a href="#" className="social-link">📘</a>
+            <a href="#" className="social-link">📸</a>
+            <a href="#" className="social-link">📌</a>
+            <a href="#" className="social-link">📺</a>
+          </div>
+          <p>© 2025 Kinder Brain Development. All rights reserved.</p>
+        </div>
+      </footer>
+
+      {/* Get Started Modal */}
+      {showGetStartedModal && (
+        <GetStartedModal
+          initialPlan={initialPlan}
+          onClose={() => setShowGetStartedModal(false)}
+        />
+      )}
+    </div>
+  );
+};
+
+export default Landing;

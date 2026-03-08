@@ -1,0 +1,100 @@
+.world-select-container {
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, #E6E6FA, #C9E4DE);
+  border-radius: 25px;
+  border: 3px solid #FFD1DC;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.world-select-container h2 {
+  color: #5D5D5D;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  background: linear-gradient(145deg, #AEC6CF, #DCD0FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.worlds-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.world-card {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 25px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.world-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.math-world:hover {
+  border-color: #FF6B6B;
+  background: linear-gradient(135deg, #FFF0F0, #FFFFFF);
+}
+
+.science-world:hover {
+  border-color: #4ECDC4;
+  background: linear-gradient(135deg, #F0FFFF, #FFFFFF);
+}
+
+.world-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.world-card h3 {
+  color: #5D5D5D;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.world-card p {
+  color: #7D7D7D;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.world-preview {
+  font-size: 2rem;
+  opacity: 0.8;
+}
+
+.back-button {
+  padding: 12px 24px;
+  background: linear-gradient(145deg, #AEC6CF, #DCD0FF);
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 768px) {
+  .worlds-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .world-select-container {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,416 @@
+﻿/* LandingHero.css - Hero section styles */
+.hero-section {
+  background: var(--hero-gradient);
+  padding: 40px 30px 50px;
+  border-radius: 25px;
+  margin-top: 25px;
+  color: white;
+  box-shadow: 
+    var(--shadow-heavy),
+    0 8px 20px rgba(255, 255, 255, 0.4),
+    inset 0 2px 6px rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+  animation: float 6s ease-in-out infinite;
+  text-align: center;
+  /* CRITICAL FIX: Ensure hero section doesn't block clicks */
+  pointer-events: auto !important;
+  z-index: 1 !important;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 40px;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.8) 20%, transparent 70%);
+  /* CRITICAL FIX: Don't block clicks */
+  pointer-events: none !important;
+}
+
+.hero-title {
+  margin: 0 0 15px 0;
+  font-size: 2.5rem;
+  text-shadow: 3px 3px 6px rgba(255, 69, 0, 0.6);
+  position: relative;
+  z-index: 1;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  animation: bounce 2s infinite;
+}
+
+.hero-subtitle {
+  margin: 0 auto 30px;
+  font-size: 1.2rem;
+  position: relative;
+  z-index: 1;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  line-height: 1.5;
+}
+
+.hero-media-container {
+  margin: 25px 0 30px;
+  /* CRITICAL FIX: Don't block clicks */
+  pointer-events: none !important;
+}
+
+.video-testimonial-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .video-testimonial-wrapper {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 30px;
+  }
+}
+
+.video-container {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  background: #000;
+  width: 100%;
+  max-width: 380px;
+  /* CRITICAL FIX: Don't block clicks */
+  pointer-events: none !important;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-top: 177.78%; /* 9:16 aspect ratio for vertical video */
+  /* CRITICAL FIX: Don't block clicks */
+  pointer-events: none !important;
+}
+
+.demo-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-play-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: background-color 0.3s;
+  /* CRITICAL FIX: Allow video overlay clicks */
+  pointer-events: auto !important;
+  z-index: 100 !important;
+}
+
+.video-play-overlay:hover {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.play-button {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+  /* CRITICAL FIX: Ensure play button is clickable */
+  pointer-events: auto !important;
+}
+
+.play-button:hover {
+  transform: scale(1.1);
+}
+
+.play-icon {
+  font-size: 20px;
+  color: #6d3bbf;
+  margin-left: 4px;
+}
+
+.testimonial-bubble {
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 12px;
+  color: var(--text-color);
+  box-shadow: var(--shadow-medium);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 380px;
+  position: relative;
+}
+
+.testimonial-intro {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--text-color);
+}
+
+.testimonial-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(93, 64, 55, 0.3), transparent);
+  margin: 15px 0;
+  width: 100%;
+}
+
+.testimonial-text {
+  margin-bottom: 15px;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.author-name {
+  font-weight: bold;
+  font-style: normal;
+}
+
+.cta-invite-bubble {
+  margin-top: 15px;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-color);
+}
+
+/* Remove the duplicate cta-invite from hero-cta */
+.hero-cta .cta-invite {
+  display: none;
+}
+
+.hero-cta {
+  margin-top: 25px;
+  /* CRITICAL FIX: Ensure CTA section is clickable */
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 1000 !important;
+}
+
+.signup-box {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+  max-width: 650px;
+  margin: 0 auto;
+  /* CRITICAL FIX: Ensure signup box is clickable */
+  pointer-events: auto !important;
+}
+
+.signup-box input[type="email"] {
+  flex: 1;
+  padding: 15px 20px;
+  border-radius: 50px;
+  border: 2px solid rgba(255, 215, 0, 0.5);
+  font-size: 1.1rem;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: rgba(255, 255, 255, 0.95);
+  transition: all 0.3s ease;
+  /* CRITICAL FIX: Ensure input is clickable */
+  pointer-events: auto !important;
+}
+
+.signup-box input[type="email"]:focus {
+  outline: none;
+  border-color: #ff69b4;
+  box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.3);
+}
+
+.signup-box button {
+  background: linear-gradient(135deg, #c5e1a5, #80cbc4);
+  color: #33691e;
+  padding: 15px 25px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  box-shadow: 
+    0 5px 15px rgba(197, 225, 165, 0.4),
+    0 3px 8px rgba(255, 255, 255, 0.4);
+  font-size: 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  /* CRITICAL FIX: Ensure button is clickable */
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 10000 !important;
+}
+
+.signup-box button:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: linear-gradient(135deg, #aed581, #4db6ac);
+  box-shadow: 
+    0 8px 20px rgba(174, 213, 129, 0.5),
+    0 5px 12px rgba(255, 255, 255, 0.5);
+  color: #1b5e20;
+}
+
+.signup-box button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.hidden-hint {
+  font-size: 1rem;
+  margin-top: 20px;
+  font-style: italic;
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* New styles for signed-in state */
+.signed-in-cta {
+  text-align: center;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 25px rgba(100, 181, 246, 0.3);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.welcome-back {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  color: var(--text-color);
+  font-weight: 600;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.signed-in-cta .btn-primary {
+  background: linear-gradient(135deg, #64b5f6, #1976d2);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(100, 181, 246, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  /* CRITICAL FIX: Ensure button is clickable */
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 10000 !important;
+}
+
+.signed-in-cta .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(100, 181, 246, 0.5);
+}
+
+/* Message styles */
+.message {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 1rem;
+  border-left: 4px solid;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.message-success {
+  background-color: #d4edda;
+  color: #155724;
+  border-left-color: #28a745;
+}
+
+.message-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-left-color: #dc3545;
+}
+
+/* Ensure the auth modal works with your existing design */
+.auth-modal-overlay {
+  z-index: 9999;
+}
+
+/* Enhanced Hero Styles */
+.landing-hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
+  color: white;
+  position: relative;
+}
+
+.hero-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: 3.5em;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-subtitle {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.hero-description {
+  font-size: 1.3em;
+  margin-bottom: 40px;
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}

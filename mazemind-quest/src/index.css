@@ -1,0 +1,43 @@
+/* Import all the component CSS FIRST - before any other rules */
+@import '../../src/components/MazeMindQuest/components/MazeGame/MazeGame.css';
+@import '../../src/components/MazeMindQuest/components/UI/TriviaPopup.css';
+@import '../../src/components/MazeMindQuest/components/WorldSelect/WorldSelect.css';
+@import '../../src/components/MazeMindQuest/components/LanguageToggle/LanguageToggle.css';
+@import '../../src/components/MazeMindQuest/components/MazeGame/EnhancedMazeGame.css';
+@import '../../src/components/MazeMindQuest/components/UI/EnhancedTriviaPopup.css';
+@import '../../src/components/MazeMindQuest/components/UI/Celebration.css';
+
+/* Now the rest of your CSS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Comic Neue', cursive, sans-serif;
+  background: linear-gradient(135deg, #E6E6FA, #C9E4DE);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.mazemind-app {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  font-size: 3rem;
+  color: #5D5D5D;
+  margin-bottom: 20px;
+  background: linear-gradient(145deg, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}

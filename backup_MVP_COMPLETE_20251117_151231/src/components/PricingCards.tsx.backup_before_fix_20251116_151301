@@ -1,0 +1,242 @@
+﻿import React, { useState } from 'react';
+
+interface PricingPlan {
+  id: string;
+  name: string;
+  price: string;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
+  stripePriceId?: string;
+}
+
+const PricingCards: React.FC = () => {
+  const [loading, setLoading] = useState<string | null>(null);
+  const [showEmailModal, setShowEmailModal] = useState(false);
+  const [email, setEmail] = useState('');
+
+  const plans: PricingPlan[] = [
+    {
+      id: 'free',
+      name: 'Free Plan',
+      price: '$0',
+      description: 'Perfect for getting started',
+      features: [
+        'Access to free games',
+        'Sample activities', 
+        'Basic resources',
+        'Limited content access',
+        'Community support'
+      ]
+    },
+    {
+      id: 'parent',
+      name: 'Parent Plan',
+      price: '$7.99',
+      description: 'Most popular for families',
+      highlighted: true,
+      features: [
+        'Weekly bilingual lesson plans',
+        'Printable cognitive worksheets',
+        'Executive function activities',
+        'Memory & attention games',
+        'Bilingual story builder',
+        'Progress tracking'
+      ],
+      stripePriceId: import.meta.env.VITE_STRIPE_PARENT_PRICE_ID
+    },
+    {
+      id: 'teacher',
+      name: 'Teacher Plan',
+      price: '$14.99',
+      description: 'Perfect for classrooms & tutors',
+      features: [
+        'Everything in Parent Plan',
+        'Multiple student profiles',
+        'Classroom management',
+        'Progress reports',
+        'Teacher resources',
+        'Priority support'
+      ],
+      stripePriceId: import.meta.env.VITE_STRIPE_TEACHER_PRICE_ID
+    }
+  ];
+
+  const handleSubscription = async (planId: string, stripePriceId?: string) => {
+    console.log('🎯 Handling subscription for plan:', planId);
+    setLoading(planId);
+
+    if (planId === 'free') {
+      // For free plan, show email capture modal
+      console.log('📧 Showing email modal for free plan');
+      setShowEmailModal(true);
+      setLoading(null);
+      return;
+    }
+
+    // For paid plans, use the original working approach - direct redirect
+    if (stripePriceId) {
+      console.log('💳 Redirecting to Stripe checkout with priceId:', stripePriceId);
+      // This was the working approach - direct redirect to backend
+      window.location.href = `http://localhost:3001/api/subscriptions/create-checkout-session?priceId=${stripePriceId}`;
+    } else {
+      console.error('No stripePriceId for plan:', planId);
+      alert('Payment configuration error. Please try again later.');
+    }
+    
+    setLoading(null);
+  };
+
+  const handleFreeSignup = async () => {
+    setLoading('free');
+    try {
+      // For free plan, redirect to free dashboard
+      window.location.href = '/free-dashboard';
+    } catch (error) {
+      console.error('Free signup error:', error);
+    } finally {
+      setLoading(null);
+    }
+  };
+
+  const handleEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading('email');
+    try {
+      // Handle email submission for newsletter
+      console.log('Email submitted:', email);
+      setShowEmailModal(false);
+      setEmail('');
+      // Redirect to free dashboard after email submission
+      window.location.href = '/free-dashboard';
+    } catch (error) {
+      console.error('Email submission error:', error);
+    } finally {
+      setLoading(null);
+    }
+  };
+
+  return (
+    <section id="pricing" className="py-16 bg-gradient-to-b from-white to-blue-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            Simple, Transparent Pricing
+          </h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-12">
+            Start building your child's bilingual cognitive skills today with our weekly program
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          {plans.map((plan) => (
+            <div
+              key={plan.id}
+              className={`bg-white rounded-2xl shadow-lg p-8 border ${
+                plan.highlighted 
+                  ? 'border-blue-500 transform scale-105 shadow-2xl relative' 
+                  : 'border-gray-200'
+              }`}
+            >
+              {plan.highlighted && (
+                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                  <span className="bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-medium">
+                    MOST POPULAR
+                  </span>
+                </div>
+              )}
+              
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">{plan.name}</h3>
+                <p className="text-gray-600 mb-4">{plan.description}</p>
+                
+                <div className="mb-6">
+                  <span className="text-4xl font-bold text-gray-900">{plan.price}</span>
+                  <span className="text-gray-600">/month</span>
+                </div>
+                
+                <ul className="space-y-3 text-left mb-8">
+                  {plan.features.map((feature, index) => (
+                    <li key={index} className="flex items-center">
+                      <span className="text-green-500 mr-2">✅</span>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button 
+                  onClick={() => handleSubscription(plan.id, plan.stripePriceId)}
+                  disabled={loading === plan.id}
+                  className={`w-full font-medium py-3 px-6 rounded-lg transition-colors disabled:opacity-50 ${
+                    plan.id === 'free' 
+                      ? 'bg-gray-100 hover:bg-gray-200 text-gray-800' 
+                      : 'bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white shadow-lg hover:shadow-xl'
+                  }`}
+                >
+                  {loading === plan.id ? (
+                    'Processing...'
+                  ) : plan.id === 'free' ? (
+                    'Get Started Free'
+                  ) : (
+                    `Start with ${plan.price}/month`
+                  )}
+                </button>
+
+                {plan.id !== 'free' && (
+                  <p className="text-sm text-gray-500 mt-2">
+                    {plan.id === 'parent' ? '7-day free trial • Cancel anytime' : 'Perfect for classrooms & tutors'}
+                  </p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Security notice */}
+        <div className="text-center mt-12">
+          <p className="text-gray-600 text-sm">
+            🔒 Secure payment powered by Stripe. Family Plan subscribers get immediate Parent Dashboard access.
+          </p>
+        </div>
+      </div>
+
+      {/* Email Modal for free plan */}
+      {showEmailModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <h3 className="text-2xl font-bold text-gray-900 mb-4">Get Started Free</h3>
+            <p className="text-gray-600 mb-6">
+              Enter your email to access free games and activities.
+            </p>
+            <form onSubmit={handleEmailSubmit}>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
+              />
+              <button
+                type="submit"
+                disabled={loading === 'email'}
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors disabled:opacity-50"
+              >
+                {loading === 'email' ? 'Processing...' : 'Continue to Free Games'}
+              </button>
+            </form>
+            <button
+              onClick={() => setShowEmailModal(false)}
+              className="w-full mt-4 text-gray-600 hover:text-gray-800"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default PricingCards;
+

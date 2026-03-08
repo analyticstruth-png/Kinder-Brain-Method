@@ -1,0 +1,21 @@
+# Create the missing tsconfig.node.json file
+$tsconfigNodeContent = @'
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["vite.config.ts"]
+}
+'@
+
+# Create the file
+$tsconfigNodePath = "C:\Users\Upcycled Solutions\kinder-brain-development\tsconfig.node.json"
+Set-Content -Path $tsconfigNodePath -Value $tsconfigNodeContent
+
+Write-Host "✅ Created missing file: tsconfig.node.json" -ForegroundColor Green
+Write-Host "📋 File content:" -ForegroundColor Cyan
+Get-Content -Path $tsconfigNodePath

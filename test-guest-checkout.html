@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Guest Checkout</title>
+</head>
+<body>
+    <h1>Testing Guest Checkout Endpoint</h1>
+    <button onclick="testGuestCheckout()">Test /api/subscriptions/guest-checkout</button>
+    <div id="result"></div>
+
+    <script>
+    async function testGuestCheckout() {
+        const resultDiv = document.getElementById('result');
+        try {
+            resultDiv.innerHTML = 'Testing guest checkout endpoint...';
+            
+            const response = await fetch('http://localhost:3001/api/subscriptions/guest-checkout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ plan: 'parent' })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+            
+            const data = await response.json();
+            resultDiv.innerHTML = `<span style="color: green">✅ GUEST CHECKOUT SUCCESS: ${JSON.stringify(data)}</span>`;
+        } catch (error) {
+            resultDiv.innerHTML = `<span style="color: red">❌ GUEST CHECKOUT ERROR: ${error.message}</span>`;
+        }
+    }
+    </script>
+</body>
+</html>

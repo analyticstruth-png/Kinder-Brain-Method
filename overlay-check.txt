@@ -1,0 +1,16 @@
+﻿// Add this to the useEffect in Landing.tsx to check for overlays
+useEffect(() => {
+  // Check for elements that might be blocking clicks
+  const checkForOverlays = () => {
+    const elements = document.elementsFromPoint(window.innerWidth/2, window.innerHeight/2);
+    console.log("Elements at center point:", elements.map(el => ({
+      tag: el.tagName,
+      class: el.className,
+      id: el.id,
+      pointerEvents: window.getComputedStyle(el).pointerEvents
+    })));
+  };
+
+  // Check after page loads
+  setTimeout(checkForOverlays, 1000);
+}, []);

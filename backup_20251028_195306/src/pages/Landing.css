@@ -1,0 +1,6 @@
+﻿/* Landing.css - Main file that imports all segments */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+@import './LandingVariables.css';
+@import './LandingHero.css';
+@import './LandingContent.css';
+@import './LandingResponsive.css';

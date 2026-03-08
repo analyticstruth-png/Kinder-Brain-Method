@@ -1,4 +1,4 @@
-.landing-container {
+﻿.landing-container {
     font-family: 'Quicksand', sans-serif;
     background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 25%, #80deea 50%, #4dd0e1 100%);
     color: #33691e;
@@ -14,7 +14,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none;
+    pointer-events: auto;
     z-index: 0;
     overflow: hidden;
 }

@@ -1,0 +1,161 @@
+.jail-penalty-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(139, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  animation: jailFadeIn 0.4s ease;
+}
+
+.jail-penalty-popup {
+  background: linear-gradient(135deg, #FFF5F5, #FFE8E8);
+  padding: 30px;
+  border-radius: 20px;
+  border: 4px solid #8B0000;
+  box-shadow: 0 20px 50px rgba(139, 0, 0, 0.4);
+  max-width: 500px;
+  width: 95%;
+  text-align: center;
+  animation: jailShake 0.5s ease;
+}
+
+.jail-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px dashed #8B0000;
+}
+
+.jail-icon {
+  font-size: 3rem;
+  animation: jailLock 2s infinite;
+}
+
+.jail-title h3 {
+  color: #8B0000;
+  margin-bottom: 5px;
+  font-size: 1.5rem;
+}
+
+.jail-title p {
+  color: #A52A2A;
+  font-size: 0.9rem;
+}
+
+.jail-question {
+  margin-bottom: 20px;
+}
+
+.jail-instruction {
+  color: #8B0000;
+  font-weight: bold;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  background: rgba(139, 0, 0, 0.1);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.question-text {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #5D5D5D;
+  font-weight: bold;
+}
+
+.jail-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.jail-option-button {
+  padding: 15px;
+  border: 2px solid #8B0000;
+  background: linear-gradient(145deg, #FFFFFF, #FFF0F0);
+  border-radius: 15px;
+  color: #5D5D5D;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.jail-option-button:hover {
+  background: linear-gradient(145deg, #FF6B6B, #8B0000);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.option-indicator {
+  background: #8B0000;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.jail-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(255, 215, 0, 0.2);
+  border-radius: 10px;
+  border: 2px dashed #FFD700;
+  color: #8B0000;
+  font-style: italic;
+}
+
+.hint-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+@keyframes jailFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes jailShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+@keyframes jailLock {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+@media (max-width: 768px) {
+  .jail-penalty-popup {
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  .jail-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .jail-options {
+    grid-template-columns: 1fr;
+  }
+}

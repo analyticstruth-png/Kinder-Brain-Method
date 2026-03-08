@@ -1,0 +1,33 @@
+mazemind-quest/
+├── frontend/
+│   ├── index.html              # Main entry
+│   ├── vite.config.js          # Vite build config
+│   ├── public/
+│   │   ├── manifest.json       # PWA install
+│   │   └── sw.js               # Offline caching
+│   ├── src/
+│   │   ├── main.js             # React entry
+│   │   ├── index.css           # Global styles (pastel palette)
+│   │   ├── App.js              # Main app with language toggle
+│   │   ├── components/         # React components for modularity
+│   │   │   ├── MazeGame.js     # Phaser game logic
+│   │   │   ├── WorldSelect.js  # World selection menu
+│   │   │   └── LanguageToggle.js # Language switcher
+│   │   ├── assets/
+│   │   │   ├── player.png      # Cartoon explorer (pastel)
+│   │   │   ├── guardian-math.png # Dancing robot
+│   │   │   ├── guardian-science.png # Bubbly fish
+│   │   │   ├── wall-math.png   # Pastel skyscraper tile
+│   │   │   ├── wall-science.png # Pastel coral tile
+│   │   │   ├── badge-gold.png  # Shiny badge
+│   │   │   └── confetti.json   # Animation for correct answers
+│   │   └── data/
+│   │       ├── math.json       # Bilingual Math questions
+│   │       └── science.json    # Bilingual Science questions
+├── backend/
+│   ├── package.json            # Backend dependencies
+│   └── src/
+│       └── index.js           # Placeholder server
+├── package.json               # Root dependencies/scripts
+├── capacitor.config.json      # App store prep
+└── README.md                  # Install instructions

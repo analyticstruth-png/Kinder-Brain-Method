@@ -1,0 +1,29 @@
+﻿// Barrel exports for root components
+export { default as ChildProfileManager } from './ChildProfileManager';
+export { default as CountingFun } from './CountingFun';
+export { default as FocusBuilder } from './FocusBuilder';
+export { default as FreeGamesGrid } from './FreeGamesGrid';
+export { default as GameLibrary } from './GameLibrary';
+export { default as GameWrapper } from './GameWrapper';
+export { default as GetStartedModal } from './GetStartedModal';
+export { default as Header } from './Header';
+export { default as HonorRollers } from './HonorRollers';
+export { default as LearningProgress } from './LearningProgress';
+export { default as MathChallenges } from './MathChallenges';
+export { default as MemoryMatch } from './MemoryMatch';
+export { default as Navigation } from './Navigation';
+export { default as PatternPuzzles } from './PatternPuzzles';
+export { default as PaymentSuccessHandler } from './PaymentSuccessHandler';
+export { default as PricingCards } from './PricingCards';
+export { default as ProgressDashboard } from './ProgressDashboard';
+export { default as ProtectedRoute } from './ProtectedRoute';
+export { default as ShapeSorting } from './ShapeSorting';
+export { default as StripeFlowTest } from './StripeFlowTest';
+export { default as StripeSuccessTest } from './StripeSuccessTest';
+export { default as SubscriptionBenefits } from './SubscriptionBenefits';
+export { default as UltimateStripeCheckout } from './UltimateStripeCheckout';
+export { default as UserRegistration } from './UserRegistration';
+export { default as VocabularyMatch } from './VocabularyMatch';
+export { default as WorksheetsResources } from './WorksheetsResources';
+
+export { default as Footer } from './Footer/Footer';

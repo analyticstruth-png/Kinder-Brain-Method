@@ -1,4 +1,4 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -6,6 +6,11 @@
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
+  --primary-color: #4f46e5;
+  --secondary-color: #6366f1;
+  --accent-color: #8b5cf6;
+  --background-color: #f8fafc;
+  --text-color: #1f2937;
 }
 
 body {
@@ -13,86 +18,78 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 50%, #eff6ff 100%);
+  color: var(--text-color);
 }
 
-/* Custom styles for your app */
-.min-h-screen {
-  min-height: 100vh;
+/* Your custom CSS classes (without @apply) */
+.gradient-bg {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
-.bg-gradient-to-br {
+.gradient-bg-subtle {
   background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 50%, #eff6ff 100%);
 }
 
-.max-w-5xl {
-  max-width: 64rem;
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.mx-auto {
-  margin-left: auto;
-  margin-right: auto;
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out;
 }
 
-.p-6 {
-  padding: 1.5rem;
+.slide-up {
+  animation: slideUp 0.8s ease-out;
 }
 
-.text-4xl {
-  font-size: 2.25rem;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.font-bold {
-  font-weight: 700;
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.text-center {
-  text-align: center;
+/* Loading spinner */
+.spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--primary-color);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
 }
 
-.mb-8 {
-  margin-bottom: 2rem;
+.spinner-lg {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
 }
 
-.text-purple-700 {
-  color: #7c3aed;
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-.drop-shadow-sm {
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.05));
-}
-
-.rounded-2xl {
-  border-radius: 1rem;
-}
-
-.shadow {
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-}
-
-.grid {
-  display: grid;
-}
-
-.grid-cols-5 {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-.bg-white {
-  background-color: #fff;
-}
-
-.gap-4 {
-  gap: 1rem;
-}
-
-.hover\:shadow-lg:hover {
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-}
-
-.mt-6 {
-  margin-top: 1.5rem;
-}
-
-.space-y-6 > * + * {
-  margin-top: 1.5rem;
+/* Comic Sans font utility */
+.font-comic {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
 }

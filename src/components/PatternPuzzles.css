@@ -1,0 +1,124 @@
+﻿.pattern-puzzles {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.game-header h3 {
+  margin: 0;
+  color: #1f2937;
+}
+
+.game-stats {
+  display: flex;
+  gap: 16px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.pattern-display {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.pattern-display p {
+  margin: 0 0 12px 0;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.pattern-sequence {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pattern-shape {
+  font-size: 24px;
+  padding: 8px;
+  background: white;
+  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+}
+
+.shape-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.shape-button {
+  font-size: 24px;
+  padding: 16px;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.shape-button:hover:not(:disabled) {
+  border-color: #3b82f6;
+  transform: scale(1.05);
+}
+
+.shape-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.user-pattern {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.user-pattern p {
+  margin: 0 0 8px 0;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.user-sequence {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.user-shape {
+  font-size: 20px;
+  padding: 6px;
+  background: #dbeafe;
+  border-radius: 6px;
+  border: 2px solid #3b82f6;
+}
+
+.new-game-button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: block;
+  margin: 0 auto;
+}
+
+.new-game-button:hover {
+  background: #2563eb;
+}

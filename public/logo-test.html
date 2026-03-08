@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Logo Test</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .header-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Logo Display Test</h1>
+    
+    <div class="test-container">
+        <h3>1. Original Logo (should show colors):</h3>
+        <img src="/Logo1.png" alt="Original Logo" class="logo">
+    </div>
+    
+    <div class="test-container header-bg">
+        <h3 style="color: white;">2. Logo on Header Background:</h3>
+        <img src="/Logo1.png" alt="Logo on Header" class="logo">
+        <p style="color: white;">If the logo doesn't show well on this background, we may need to create a white version.</p>
+    </div>
+    
+    <div class="test-container">
+        <h3>3. Logo with White Filter (what was causing the issue):</h3>
+        <img src="/Logo1.png" alt="White Filter Logo" class="logo" style="filter: brightness(0) invert(1);">
+        <p>This is what was making your logo a white square</p>
+    </div>
+</body>
+</html>

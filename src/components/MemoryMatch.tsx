@@ -1,97 +1,123 @@
-import { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from 'react';
+import { RefreshCw, Smartphone } from 'lucide-react';
+import './MemoryMatch.css';
 
-const MemoryMatch = () => {
-  const [cards, setCards] = useState([]);
-  const [flippedCards, setFlippedCards] = useState([]);
-  const [matchedCards, setMatchedCards] = useState([]);
+const MemoryMatch: React.FC = () => {
+  const [cards, setCards] = useState<Array<{ id: number; emoji: string; flipped: boolean; matched: boolean }>>([]);
+  const [flippedCards, setFlippedCards] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
+  const [gameCompleted, setGameCompleted] = useState(false);
 
-  // Initialize game
-  useEffect(() => {
-    resetGame();
-  }, []);
+  const emojis = ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼'];
 
-  const resetGame = () => {
-    const emojis = ["🐶", "🐱", "🦊", "🐸", "🐼", "🐯"];
-    const cardPairs = [...emojis, ...emojis];
-    
-    // Shuffle cards
-    const shuffledCards = cardPairs
-      .map((emoji, index) => ({ id: index, emoji, flipped: false, matched: false }))
+  const initializeGame = () => {
+    const gameCards = [...emojis, ...emojis]
+      .map((emoji, index) => ({
+        id: index,
+        emoji,
+        flipped: false,
+        matched: false
+      }))
       .sort(() => Math.random() - 0.5);
     
-    setCards(shuffledCards);
+    setCards(gameCards);
     setFlippedCards([]);
-    setMatchedCards([]);
     setMoves(0);
+    setGameCompleted(false);
   };
 
-  const handleCardClick = (id) => {
-    // Don't allow clicking if already flipped or matched, or if 2 cards are already flipped
-    if (flippedCards.length === 2 || cards.find(card => card.id === id).flipped || cards.find(card => card.id === id).matched) {
+  useEffect(() => {
+    initializeGame();
+  }, []);
+
+  const handleCardClick = (index: number) => {
+    if (flippedCards.length === 2 || cards[index].flipped || cards[index].matched) {
       return;
     }
 
-    const newCards = cards.map(card =>
-      card.id === id ? { ...card, flipped: true } : card
-    );
-    
+    const newCards = [...cards];
+    newCards[index].flipped = true;
     setCards(newCards);
-    setFlippedCards([...flippedCards, id]);
 
-    // If this is the second card flipped, check for match
-    if (flippedCards.length === 1) {
+    const newFlippedCards = [...flippedCards, index];
+    setFlippedCards(newFlippedCards);
+
+    if (newFlippedCards.length === 2) {
       setMoves(moves + 1);
-      const firstCard = cards.find(card => card.id === flippedCards[0]);
-      const secondCard = cards.find(card => card.id === id);
+      const [firstIndex, secondIndex] = newFlippedCards;
       
-      if (firstCard.emoji === secondCard.emoji) {
+      if (cards[firstIndex].emoji === cards[secondIndex].emoji) {
         // Match found
-        setMatchedCards([...matchedCards, flippedCards[0], id]);
-        setFlippedCards([]);
-      } else {
-        // No match - flip back after delay
         setTimeout(() => {
-          setCards(cards.map(card =>
-            card.id === flippedCards[0] || card.id === id ? { ...card, flipped: false } : card
-          ));
+          const updatedCards = [...cards];
+          updatedCards[firstIndex].matched = true;
+          updatedCards[secondIndex].matched = true;
+          setCards(updatedCards);
+          setFlippedCards([]);
+
+          // Check if game is completed
+          if (updatedCards.every(card => card.matched)) {
+            setGameCompleted(true);
+          }
+        }, 500);
+      } else {
+        // No match
+        setTimeout(() => {
+          const updatedCards = [...cards];
+          updatedCards[firstIndex].flipped = false;
+          updatedCards[secondIndex].flipped = false;
+          setCards(updatedCards);
           setFlippedCards([]);
         }, 1000);
       }
     }
   };
 
-  // Check for win
-  useEffect(() => {
-    if (matchedCards.length > 0 && matchedCards.length === cards.length) {
-      setTimeout(() => {
-        alert(`Congratulations! You won in ${moves} moves!`);
-      }, 500);
-    }
-  }, [matchedCards]);
-
   return (
-    <div className="memory-game">
-      <div className="memory-stats">
-        <span>Moves: {moves}</span>
-        <span>Matches: {matchedCards.length / 2}</span>
+    <div className="memory-match-game">
+      <div className="game-controls">
+        <div className="game-stats">
+          <span>Moves: {moves}</span>
+          <span className="mobile-indicator">
+            <Smartphone size={14} />
+            Mobile Friendly
+          </span>
+        </div>
+        <button onClick={initializeGame} className="reset-button">
+          <RefreshCw size={16} />
+          New Game
+        </button>
       </div>
-      
+
       <div className="memory-grid">
-        {cards.map(card => (
+        {cards.map((card, index) => (
           <div
             key={card.id}
-            className={`memory-card ${card.flipped || card.matched ? "flipped" : ""} ${card.matched ? "matched" : ""}`}
-            onClick={() => handleCardClick(card.id)}
+            className={`memory-card ${
+              card.flipped || card.matched ? 'flipped' : ''
+            } ${card.matched ? 'matched' : ''}`}
+            onClick={() => handleCardClick(index)}
           >
-            <div className="card-front">?</div>
-            <div className="card-back">{card.emoji}</div>
+            <div className="card-inner">
+              <div className="card-front">?</div>
+              <div className="card-back">{card.emoji}</div>
+            </div>
           </div>
         ))}
       </div>
-      
-      <div className="memory-controls">
-        <button onClick={resetGame}>New Game</button>
+
+      {gameCompleted && (
+        <div className="game-completed">
+          <h3>🎉 Congratulations! 🎉</h3>
+          <p>You completed the game in {moves} moves!</p>
+          <button onClick={initializeGame} className="play-again-button">
+            Play Again
+          </button>
+        </div>
+      )}
+
+      <div className="game-tips">
+        <p>💡 <strong>Tip:</strong> This game works completely offline and is optimized for touch screens!</p>
       </div>
     </div>
   );

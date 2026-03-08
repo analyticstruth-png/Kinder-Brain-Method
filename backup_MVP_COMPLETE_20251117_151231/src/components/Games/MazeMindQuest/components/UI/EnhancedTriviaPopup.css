@@ -1,0 +1,195 @@
+.enhanced-trivia-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.enhanced-trivia-popup {
+  background: linear-gradient(135deg, #FFFFFF, #F8F9FF);
+  padding: 30px;
+  border-radius: 25px;
+  border: 4px solid #FFD1DC;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 600px;
+  width: 95%;
+  text-align: center;
+  animation: slideUp 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.enhanced-trivia-popup::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4);
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.guardian-avatar {
+  font-size: 3rem;
+  animation: gentleBounce 2s infinite ease-in-out;
+}
+
+.popup-title h3 {
+  color: #5D5D5D;
+  margin-bottom: 5px;
+  font-size: 1.4rem;
+}
+
+.academic-standard {
+  color: #7D7D7D;
+  font-size: 0.9rem;
+  background: rgba(174, 198, 207, 0.2);
+  padding: 4px 8px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.question-content {
+  margin-bottom: 25px;
+}
+
+.question-text {
+  font-size: 1.4rem;
+  margin-bottom: 30px;
+  color: #5D5D5D;
+  line-height: 1.5;
+  font-weight: bold;
+  background: linear-gradient(145deg, #5D5D5D, #7D7D7D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.enhanced-option-button {
+  padding: 20px;
+  border: 3px solid #AEC6CF;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #FFFFFF, #F0F8FF);
+  color: #5D5D5D;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+}
+
+.enhanced-option-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-color: #FF6B6B;
+  background: linear-gradient(145deg, #FFF0F0, #FFFFFF);
+}
+
+.option-letter {
+  background: linear-gradient(145deg, #FF6B6B, #FF8E8E);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.option-text {
+  flex: 1;
+}
+
+.hint-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(255, 214, 220, 0.2);
+  border-radius: 15px;
+  border: 2px dashed #FFD1DC;
+  margin-top: 20px;
+}
+
+.hint-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.hint-text {
+  color: #7D7D7D;
+  font-style: italic;
+  text-align: left;
+  flex: 1;
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .enhanced-trivia-popup {
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  .popup-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .question-text {
+    font-size: 1.2rem;
+  }
+}

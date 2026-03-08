@@ -1,0 +1,28 @@
+﻿{
+  "sofia": {
+    "name": "Sofia",
+    "age": 4,
+    "description": "Curly brown hair, blue eyes, loves pink and cats",
+    "colors": {
+      "primary": "#FF69B4",
+      "secondary": "#9370DB", 
+      "hair": "#8B4513",
+      "eyes": "#0000FF"
+    },
+    "accessories": ["cat ears", "pink bow"],
+    "personality": "curious and energetic"
+  },
+  "lucia": {
+    "name": "Lucia", 
+    "age": 3,
+    "description": "Straight blonde hair, green eyes, loves purple and bunnies",
+    "colors": {
+      "primary": "#9370DB",
+      "secondary": "#98FB98",
+      "hair": "#FFD700", 
+      "eyes": "#008000"
+    },
+    "accessories": ["bunny ears", "purple tutu"],
+    "personality": "sweet and imaginative"
+  }
+}

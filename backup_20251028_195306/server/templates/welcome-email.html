@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 0 auto; }
+    .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; text-align: center; color: white; }
+    .content { padding: 30px; background: #f9f9f9; }
+    .footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
+    .button { display: inline-block; padding: 12px 24px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+    .feature { margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Welcome to Kinder Brain Development! 🎉</h1>
+      <p>Where learning meets fun</p>
+    </div>
+    
+    <div class="content">
+      <h2>Hi {{name}},</h2>
+      <p>We're thrilled to have you join our community of parents and educators dedicated to children's cognitive development!</p>
+      
+      <div class="feature">
+        <h3>🎁 Your Free Gift</h3>
+        <p>We've attached your <strong>Age Milestone Checklist</strong> to this email. This comprehensive guide will help you track your child's development from 2-8 years.</p>
+      </div>
+      
+      <div class="feature">
+        <h3>🎮 4 Free Games</h3>
+        <p>You now have access to our starter pack of educational games designed to boost:</p>
+        <ul>
+          <li>Memory and concentration</li>
+          <li>Problem-solving skills</li>
+          <li>Pattern recognition</li>
+          <li>Early math concepts</li>
+        </ul>
+      </div>
+      
+      <div class="feature">
+        <h3>📊 Progress Tracking</h3>
+        <p>Monitor your child's development with our easy-to-use dashboard. Watch as they master new skills and reach important milestones.</p>
+      </div>
+      
+      <a href="{{frontendUrl}}/dashboard" class="button">Start Playing Now</a>
+      
+      <p><strong>Need help getting started?</strong> Reply to this email - we're happy to help!</p>
+      
+      <p>Happy learning,<br>
+      <strong>The Kinder Brain Team</strong></p>
+    </div>
+    
+    <div class="footer">
+      <p>© {{year}} Kinder Brain Development. All rights reserved.</p>
+      <p>You're receiving this email because you signed up for Kinder Brain Development.</p>
+    </div>
+  </div>
+</body>
+</html>

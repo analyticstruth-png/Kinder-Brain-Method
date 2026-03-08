@@ -1,0 +1,249 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  email              String    @unique
+  passwordHash       String
+  name               String?
+  role               String    @default("parent") // parent, teacher
+  verificationToken  String?
+  resetToken         String?
+  resetTokenExpiry   DateTime?
+  isVerified         Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  
+  // Relationships
+  sessions           Session[]
+  subscriptions      Subscription[]
+  userActivities     UserActivity[]
+  analyticsEvents    AnalyticsEvent[]
+  userLeadMagnets    UserLeadMagnet[]
+  parentProfile      ParentProfile? // ADDED: Reverse relation for ParentProfile
+
+  @@map("users")
+}
+
+model Blog {
+  id             String   @id @default(cuid())
+  title          String
+  content        String
+  excerpt        String?
+  published      Boolean  @default(false)
+  isAiGenerated  Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  publishedAt    DateTime?
+
+  @@map("blogs")
+}
+
+model Newsletter {
+  id             String   @id @default(cuid())
+  title          String
+  content        String
+  preview        String?
+  published      Boolean  @default(false)
+  isAiGenerated  Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  publishedAt    DateTime?
+
+  @@map("newsletters")
+}
+
+model Activity {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  content     Json     // Store game content as JSON
+  ageRange    String?  // e.g., "3-5", "6-8"
+  category    String?  // e.g., "memory", "problem-solving"
+  isPremium   Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  thumbnail   String?  // URL to game thumbnail
+  published   Boolean  @default(false)
+  isAiGenerated Boolean @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  publishedAt DateTime?
+
+  userActivities UserActivity[]
+  childActivities ChildActivity[] // ADDED: Reverse relation for Child activities
+
+  @@map("activities")
+}
+
+model LessonPlan {
+  id             String   @id @default(cuid())
+  title          String
+  content        String
+  duration       String?
+  published      Boolean  @default(false)
+  isAiGenerated  Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  publishedAt    DateTime?
+
+  @@map("lesson_plans")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String?
+  sessionToken String   @unique
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model Subscription {
+  id               String   @id @default(cuid())
+  userId           String
+  plan             String   // "free", "parent", "teacher", "ai-pro"
+  status           String   // "active", "canceled", "past_due", "incomplete"
+  stripeId         String?  @unique
+  currentPeriodEnd DateTime?
+  metadata         Json?    // Store additional info like isAddOn, basePlan
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Allow multiple subscriptions per user (base plan + add-ons)
+  @@unique([userId, plan])
+  @@map("subscriptions")
+}
+
+model UserActivity {
+  id          String   @id @default(cuid())
+  userId      String
+  activityId  String
+  completed   Boolean  @default(false)
+  score       Int?
+  timeSpent   Int?     // in seconds
+  progress    Json?    // Store game progress state
+  lastPlayed  DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, activityId])
+  @@map("user_activities")
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  type      String   // "signup", "activity_complete", "premium_click", "checklist_download"
+  userId    String?
+  metadata  Json?    // Additional data as JSON
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("analytics_events")
+}
+
+model LeadMagnet {
+  id        String   @id @default(cuid())
+  title     String
+  fileName  String   // e.g., "age-milestone-checklist.pdf"
+  s3Key     String   // S3 storage key or file path
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userLeadMagnets UserLeadMagnet[]
+
+  @@map("lead_magnets")
+}
+
+model UserLeadMagnet {
+  id           String   @id @default(cuid())
+  userId       String
+  leadMagnetId String
+  downloaded   Boolean  @default(false)
+  downloadedAt DateTime?
+  createdAt    DateTime @default(now())
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  leadMagnet LeadMagnet @relation(fields: [leadMagnetId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, leadMagnetId])
+  @@map("user_lead_magnets")
+}
+
+// New models for Parent Dashboard
+model ParentProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  children  Child[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("parent_profiles")
+}
+
+model Child {
+  id             String     @id @default(cuid())
+  name           String
+  age            Int
+  avatar         String?
+  parentId       String
+  parent         ParentProfile @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  progress       Float      @default(0)
+  activities     ChildActivity[] // CHANGED: Use ChildActivity instead of Activity[]
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@map("children")
+}
+
+// NEW: Junction table for Child-Activity relationship
+model ChildActivity {
+  id          String   @id @default(cuid())
+  childId     String
+  activityId  String
+  completed   Boolean  @default(false)
+  score       Int?
+  timeSpent   Int?     // in seconds
+  progress    Json?    // Store game progress state
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  child    Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@unique([childId, activityId])
+  @@map("child_activities")
+}
+
+model Resource {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  category    String
+  ageRange    String
+  duration    Int
+  difficulty  String
+  tags        String[]
+  isPremium   Boolean  @default(false)
+  activities  Activity[] // This should reference Activity model
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("resources")
+}
